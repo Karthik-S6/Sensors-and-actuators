@@ -1,0 +1,24 @@
+const int sensorPin = A0; // LDR sensor connected to A0
+const int ledPin = 9;     // LED connected to Digital Pin 9
+
+// Adjust this threshold (0 - 1023) based on when you want the LED to turn on
+// In Wokwi LDR modules, higher analog values usually mean darker conditions
+const int threshold = 500; 
+
+void setup() {
+  pinMode(ledPin, OUTPUT);
+  Serial.begin(9600); // Optional: opens Serial Monitor to see live LDR values
+}
+
+void loop() {
+  int lightValue = analogRead(sensorPin); // Read LDR value
+  Serial.println(lightValue);             // Print value to Serial Monitor
+
+  if (lightValue > threshold) {
+    digitalWrite(ledPin, HIGH); // Turn LED ON in the dark
+  } else {
+    digitalWrite(ledPin, LOW);  // Turn LED OFF in bright light
+  }
+
+  delay(100); // Short delay for stability
+}
